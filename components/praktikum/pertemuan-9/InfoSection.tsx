@@ -3,6 +3,15 @@ import Section from "@/components/ui/Section";
 import { asset } from "@/lib/asset";
 import stats from "@/public/praktikum-9/stats.json";
 
+// InfoSection — the documentation half of the page (no interactivity, no state).
+//
+// Content lives in plain arrays below (WORKFLOW, SCREENSHOTS, OPERATIONS, …) and
+// the JSX at the bottom only maps them to elements. Adding a row means adding
+// one array entry, not new markup. Numbers that come from the model itself
+// (cleanup counts, final face count) are read from stats.json instead of typed
+// in, so they cannot drift from what the Blender script produced.
+
+/** [stage, what was done]: the module's workflow, Reference → … → 3D Asset. */
 const WORKFLOW: [string, string][] = [
   ["Reference / Ide", "crate kargo sci-fi: kotak tebal, panel recessed, tutup terangkat, handle, ventilasi, kaki"],
   ["Primitive", "Cube untuk body, handle, slat, foot; Plane untuk panel samping"],
@@ -17,6 +26,7 @@ const WORKFLOW: [string, string][] = [
   ["3D Asset", "P09_SciFi_Crate.blend, siap untuk UV dan material di Pertemuan 10"],
 ];
 
+/** [file in public/praktikum-9, caption, submission filename it stands in for ("" if extra)]. */
 const SCREENSHOTS: [string, string, string][] = [
   ["stage-1.png", "1. Primitive / Blockout", "screenshot_blockout.png"],
   ["stage-2.png", "2. Extrude + Inset", ""],
@@ -226,7 +236,9 @@ const UNDERSTANDING: [string, string][] = [
   ["Mengapa asset diperiksa sebelum UV?", "Kesalahan geometry ikut terbawa ke UV, texture, dan ekspor, dan lebih mahal diperbaiki nanti."],
 ];
 
-const stage5 = stats.stages[4];
+// Values computed from stats.json for the Cleanup section and the checklist.
+const stage5 = stats.stages[4]; // the final stage (index 4 = stage 5)
+// Only parts that still have open edges; expected: Side_Panel (a Plane, closed later by Solidify).
 const nonManifold = Object.entries(stats.topology).filter(([, t]) => t.nonManifoldEdges > 0);
 
 const CHECKLIST = [
@@ -281,6 +293,7 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   );
 }
 
+/** Renders every documentation section from the data above, in the module's order. */
 export default function InfoSection() {
   return (
     <div className="space-y-6">
@@ -307,6 +320,8 @@ export default function InfoSection() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SCREENSHOTS.map(([file, caption, submission]) => (
             <figure key={file} className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/40">
+              {/* next/image does not add basePath to src by itself (see next.config.ts),
+                  so asset() prepends it; otherwise images 404 on GitHub Pages. */}
               <Image
                 src={asset(`/praktikum-9/${file}`)}
                 alt={caption}
@@ -339,6 +354,8 @@ export default function InfoSection() {
       </Section>
 
       <Section title="Cleanup & inspeksi akhir" description="Dihitung oleh script dari mesh tahap 5.">
+        {/* The duplicate-vertex total sums stats.cleanup over all parts; scale and
+            non-manifold lines are also read from stats.json, not typed in. */}
         <ul className="space-y-1.5 text-sm text-slate-300">
           <li>
             <span className="text-emerald-400">✓</span> Merge by Distance (0.0001):{" "}
@@ -415,6 +432,7 @@ export default function InfoSection() {
       </Section>
 
       <Section title="Pertanyaan pemahaman" description="Bagian 100 modul — 50 pertanyaan, jawaban singkat.">
+        {/* Native <details>: collapsed by default so 50 answers do not flood the page; no JS state needed. */}
         <details className="group">
           <summary className="cursor-pointer text-sm text-indigo-300 hover:text-indigo-200">Tampilkan 50 jawaban</summary>
           <ol className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">

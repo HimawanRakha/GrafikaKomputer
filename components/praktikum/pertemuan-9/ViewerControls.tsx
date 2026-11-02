@@ -1,7 +1,18 @@
 "use client";
 
+// ViewerControls — the side panel next to the canvas.
+//
+// It holds no state of its own. It reads:
+// - `info`: the latest viewer snapshot, to know which button is active;
+// - `stats.json`: per-stage topology written by the Blender script;
+// and it acts only by calling `actions.current?.…`, which runs inside viewer.js.
+// The viewer then reports the change in its next snapshot, and the panel
+// re-renders from that. So what the panel shows always matches the viewer.
+
 import type { RefObject } from "react";
 import { ControlCard, btnClass, segClass } from "@/components/ui/controls";
+// Imported at build time, so the table needs no fetch and the numbers always
+// match the GLB files exported by the same Blender run.
 import stats from "@/public/praktikum-9/stats.json";
 import type { ViewerActions, ViewerInfo } from "./StageViewer";
 
@@ -11,6 +22,7 @@ export interface ViewerControlsProps {
   actions: RefObject<ViewerActions | null>;
 }
 
+/** [view name in viewer.js, button label, Blender numpad key shown as tooltip]. */
 const VIEW_BUTTONS = [
   ["front", "Front", "Num 1"],
   ["right", "Right", "Num 3"],
@@ -31,8 +43,11 @@ function KeyRow({ keys, action }: { keys: string; action: string }) {
 }
 
 export default function ViewerControls({ info, actions }: ViewerControlsProps) {
+  // Before the first snapshot, show the last stage (the viewer also starts there).
   const stageIndex = info?.stage ?? stats.stages.length;
   const stage = stats.stages[stageIndex - 1];
+  // Sum every part of this stage: faces before and after modifiers, plus triangles and n-gons.
+  // Derived on each render instead of stored in state, so it can never go stale.
   const totals = stage.parts.reduce(
     (sum, part) => ({
       base: sum.base + part.base.faces,
@@ -45,6 +60,7 @@ export default function ViewerControls({ info, actions }: ViewerControlsProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Stage picker: one button per stage in stats.json; aria-pressed marks the active one. */}
       <ControlCard title="Tahap workflow (1–5)">
         <div className="grid grid-cols-5 gap-1">
           {stats.stages.map((item) => (
@@ -64,6 +80,9 @@ export default function ViewerControls({ info, actions }: ViewerControlsProps) {
         <p className="mt-1 text-xs leading-relaxed text-slate-400">{stage.notes}</p>
       </ControlCard>
 
+      {/* Topology table. "Face" = base mesh, "+Modifier" = after the modifier stack.
+          A gap between them (e.g. 197 → 3038 at stage 4) is the non-destructive modifiers at work.
+          Hovering a row shows that part's modifiers (title attribute). */}
       <ControlCard title="Topology tahap ini">
         <table className="w-full text-left text-xs">
           <thead>
@@ -89,6 +108,8 @@ export default function ViewerControls({ info, actions }: ViewerControlsProps) {
         </p>
       </ControlCard>
 
+      {/* View presets and display toggles. Each button calls the same function as its
+          keyboard shortcut in viewer.js, so button and key behave identically. */}
       <ControlCard title="View preset & tampilan">
         <div className="grid grid-cols-4 gap-1">
           {VIEW_BUTTONS.map(([view, label, key]) => (
@@ -121,6 +142,7 @@ export default function ViewerControls({ info, actions }: ViewerControlsProps) {
           >
             X-Ray (X)
           </button>
+          {/* The label names the current camera, read from the snapshot. */}
           <button type="button" onClick={() => actions.current?.swapCamera()} className={btnClass}>
             {info?.camera === "Orthographic" ? "Ortho (Num 5)" : "Persp (Num 5)"}
           </button>
@@ -137,6 +159,7 @@ export default function ViewerControls({ info, actions }: ViewerControlsProps) {
         </p>
       </ControlCard>
 
+      {/* Static legend of the shortcuts handled by onKeyDown in viewer.js. */}
       <ControlCard title="Kontrol">
         <KeyRow keys="Drag kiri / kanan" action="Orbit / pan" />
         <KeyRow keys="Scroll" action="Zoom" />
