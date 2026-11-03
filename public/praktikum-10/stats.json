@@ -1,0 +1,295 @@
+{
+  "texSize": 2048,
+  "marginPx": 25,
+  "bakeMarginPx": 8,
+  "hero": 1.5,
+  "parts": {
+    "Crate_Body": {
+      "faces": 130,
+      "modifiers": [
+        "Bevel"
+      ],
+      "seams": {
+        "initial": 56,
+        "final": 92
+      },
+      "initial": {
+        "texelDensity": 189,
+        "areaStretch": 0.202,
+        "worstFace": 6.91,
+        "angleError": 13.44,
+        "islands": 11
+      },
+      "final": {
+        "texelDensity": 166,
+        "areaStretch": 0.574,
+        "worstFace": 1.54,
+        "angleError": 1.6,
+        "islands": 26
+      }
+    },
+    "Side_Panel": {
+      "faces": 11,
+      "modifiers": [
+        "Solidify",
+        "Mirror"
+      ],
+      "seams": {
+        "initial": 4,
+        "final": 8
+      },
+      "initial": {
+        "texelDensity": 871,
+        "areaStretch": 0.023,
+        "worstFace": 1.29,
+        "angleError": 15.84,
+        "islands": 2
+      },
+      "final": {
+        "texelDensity": 137,
+        "areaStretch": 0.0,
+        "worstFace": 1.0,
+        "angleError": 0.0,
+        "islands": 2
+      }
+    },
+    "Handle": {
+      "faces": 26,
+      "modifiers": [
+        "Bevel",
+        "Subsurf"
+      ],
+      "seams": {
+        "initial": 14,
+        "final": 32
+      },
+      "initial": {
+        "texelDensity": 1246,
+        "areaStretch": 0.36,
+        "worstFace": 3.06,
+        "angleError": 12.7,
+        "islands": 2
+      },
+      "final": {
+        "texelDensity": 137,
+        "areaStretch": 0.0,
+        "worstFace": 1.0,
+        "angleError": 0.0,
+        "islands": 6
+      }
+    },
+    "Vent_Slats": {
+      "faces": 6,
+      "modifiers": [
+        "Array",
+        "Mirror"
+      ],
+      "seams": {
+        "initial": 8,
+        "final": 9
+      },
+      "initial": {
+        "texelDensity": 387,
+        "areaStretch": 0.352,
+        "worstFace": 1.38,
+        "angleError": 10.41,
+        "islands": 3
+      },
+      "final": {
+        "texelDensity": 137,
+        "areaStretch": 0.0,
+        "worstFace": 1.0,
+        "angleError": 0.0,
+        "islands": 3
+      }
+    },
+    "Foot_FL": {
+      "faces": 6,
+      "modifiers": [
+        "Bevel"
+      ],
+      "seams": {
+        "initial": 8,
+        "final": 9
+      },
+      "initial": {
+        "texelDensity": 1676,
+        "areaStretch": 0.191,
+        "worstFace": 1.19,
+        "angleError": 30.0,
+        "islands": 3
+      },
+      "final": {
+        "texelDensity": 137,
+        "areaStretch": 0.0,
+        "worstFace": 1.0,
+        "angleError": 0.0,
+        "islands": 3
+      }
+    },
+    "Foot_FR": {
+      "faces": 6,
+      "modifiers": [
+        "Bevel"
+      ],
+      "seams": {
+        "initial": 8,
+        "final": 9
+      },
+      "initial": {
+        "texelDensity": 1676,
+        "areaStretch": 0.191,
+        "worstFace": 1.19,
+        "angleError": 30.0,
+        "islands": 3
+      },
+      "final": {
+        "texelDensity": 137,
+        "areaStretch": 0.0,
+        "worstFace": 1.0,
+        "angleError": 0.0,
+        "islands": 3
+      }
+    },
+    "Foot_BL": {
+      "faces": 6,
+      "modifiers": [
+        "Bevel"
+      ],
+      "seams": {
+        "initial": 8,
+        "final": 9
+      },
+      "initial": {
+        "texelDensity": 1676,
+        "areaStretch": 0.191,
+        "worstFace": 1.19,
+        "angleError": 30.0,
+        "islands": 3
+      },
+      "final": {
+        "texelDensity": 137,
+        "areaStretch": 0.0,
+        "worstFace": 1.0,
+        "angleError": 0.0,
+        "islands": 3
+      }
+    },
+    "Foot_BR": {
+      "faces": 6,
+      "modifiers": [
+        "Bevel"
+      ],
+      "seams": {
+        "initial": 8,
+        "final": 9
+      },
+      "initial": {
+        "texelDensity": 1676,
+        "areaStretch": 0.191,
+        "worstFace": 1.19,
+        "angleError": 30.0,
+        "islands": 3
+      },
+      "final": {
+        "texelDensity": 137,
+        "areaStretch": 0.0,
+        "worstFace": 1.0,
+        "angleError": 0.0,
+        "islands": 3
+      }
+    }
+  },
+  "prep": {
+    "scale": "1,1,1 on all parts",
+    "mergedVerts": {
+      "Crate_Body": 0,
+      "Side_Panel": 0,
+      "Handle": 0,
+      "Vent_Slats": 0,
+      "Foot_FL": 0,
+      "Foot_FR": 0,
+      "Foot_BL": 0,
+      "Foot_BR": 0
+    }
+  },
+  "texelBase": 137,
+  "texelHeroIslands": 206,
+  "overlapPixels": 0,
+  "minGapPx": 50,
+  "intentionalOverlap": [
+    "Side_Panel: Solidify memberi sisi belakang UV yang sama, Mirror menaruh salinan di sisi +X",
+    "Vent_Slats: Array 6x dan Mirror depan-belakang memakai satu island yang sama (12 slat)"
+  ],
+  "maps": [
+    {
+      "file": "textures/crate_basecolor.png",
+      "input": "Base Color",
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/crate_roughness.png",
+      "input": "Roughness",
+      "colorSpace": "Non-Color"
+    },
+    {
+      "file": "textures/crate_metallic.png",
+      "input": "Metallic",
+      "colorSpace": "Non-Color"
+    },
+    {
+      "file": "textures/crate_normal.png",
+      "input": "Normal",
+      "colorSpace": "Non-Color"
+    },
+    {
+      "file": "textures/crate_emission.png",
+      "input": "Emission Color",
+      "colorSpace": "sRGB"
+    }
+  ],
+  "emissionStrength": 6.0,
+  "challenges": [
+    "Metal + painted surface",
+    "Custom emission mask",
+    "Custom roughness variation",
+    "Normal detail",
+    "Hero texel density",
+    "Intentional UV overlap"
+  ],
+  "extra": {
+    "name": "Metal Toolbox",
+    "author": "Mateusz Sadek",
+    "source": "https://polyhaven.com/a/metal_toolbox",
+    "license": "CC0 1.0",
+    "objects": 6,
+    "polygons": 14228,
+    "maps": [
+      {
+        "file": "extra/textures/metal_toolbox_diff_1k.jpg",
+        "input": "Base Color",
+        "colorSpace": "sRGB"
+      },
+      {
+        "file": "extra/textures/metal_toolbox_rough_1k.jpg",
+        "input": "Roughness",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "file": "extra/textures/metal_toolbox_metal_1k.jpg",
+        "input": "Metallic",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "file": "extra/textures/metal_toolbox_nor_gl_1k.jpg",
+        "input": "Normal",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "file": "extra/textures/metal_toolbox_ao_1k.jpg",
+        "input": "Occlusion (glTF)",
+        "colorSpace": "Non-Color"
+      }
+    ]
+  }
+}

@@ -86,6 +86,15 @@ export const praktikumList: PraktikumMeta[] = [
     tags: ["Blender", "Hard-Surface Modeling", "Extrude & Inset", "Loop Cut & Bevel", "Modifier Stack", "Topology"],
     status: "available",
   },
+  {
+    slug: "pertemuan-10",
+    pertemuan: 10,
+    judul: "UV-Mapped PBR Asset",
+    topik: "Blender Materials, UV & Texturing",
+    deskripsi: "Sci-Fi Crate dari Pertemuan 9 diberi seam, di-unwrap, diuji dengan checker, diperbaiki sampai texel density seragam, lalu di-pack ke satu atlas tanpa overlap. Material Principled BSDF memakai lima texture map hasil bake (Base Color, Roughness, Metallic, Normal, Emission) dengan color space yang benar. Viewer menampilkan tiap map dan checker langsung dari GLB, ditambah model Metal Toolbox dari Poly Haven sebelum dan sesudah material PBR dipasang.",
+    tags: ["Blender", "UV Mapping", "Texel Density", "Principled BSDF", "PBR Texture", "Color Space"],
+    status: "available",
+  },
 ];
 
 export function getPraktikumBySlug(slug: string): PraktikumMeta | undefined {
