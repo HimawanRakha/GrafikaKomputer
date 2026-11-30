@@ -3,30 +3,30 @@
 Mata kuliah Grafika Komputer (EF234504), Departemen Teknik Informatika ITS.
 Progress pekan 13: scene, material, lighting, post-processing, dan interaksi di **Unity URP**.
 
-| | |
-| --- | --- |
-| **Kelompok** | Kelompok 1 |
-| **Anggota** | Frenaldy Bestabba Hasugian (5025241156) · Himawan Rakha Bhadra (5025241028) |
-| **Engine** | Unity 6 (6000.0 LTS atau lebih baru) + Universal Render Pipeline 17 |
-| **Scene** | `Assets/EAS/Scenes/EAS_Day.unity` dan `Assets/EAS/Scenes/EAS_Night.unity` |
+|              |                                                                             |
+| ------------ | --------------------------------------------------------------------------- |
+| **Kelompok** | Kelompok 1                                                                  |
+| **Anggota**  | Frenaldy Bestabba Hasugian (5025241156) · Himawan Rakha Bhadra (5025241028) |
+| **Engine**   | Unity 6 (6000.0 LTS atau lebih baru) + Universal Render Pipeline 17         |
+| **Scene**    | `Assets/EAS/Scenes/EAS_Day.unity` dan `Assets/EAS/Scenes/EAS_Night.unity`   |
 
 ### Pembagian pekerjaan
 
 > Usulan pembagian. Sesuaikan dengan pembagian yang sebenarnya sebelum dikumpulkan.
 
-| Anggota | Bagian | Berkas |
-| --- | --- | --- |
-| Himawan Rakha Bhadra (5025241028) | Model Blender (13 prop), konversi Sci-Fi Crate & Metal Toolbox ke FBX, texture PBR procedural, material URP | `blender/build_eas_props.py`, `tools/make_textures.py`, `Assets/EAS/Models`, `Assets/EAS/Textures` |
-| Frenaldy Bestabba Hasugian (5025241156) | Player controller, interaksi, HUD, kamera, post-processing, eksperimen Inspector, builder scene Day/Night | `Assets/EAS/Scripts/Runtime/*`, `Assets/EAS/Scripts/Editor/*` |
+| Anggota                                 | Bagian                                                                                                      | Berkas                                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Himawan Rakha Bhadra (5025241028)       | Model Blender (13 prop), konversi Sci-Fi Crate & Metal Toolbox ke FBX, texture PBR procedural, material URP | `blender/build_eas_props.py`, `tools/make_textures.py`, `Assets/EAS/Models`, `Assets/EAS/Textures` |
+| Frenaldy Bestabba Hasugian (5025241156) | Player controller, interaksi, HUD, kamera, post-processing, eksperimen Inspector, builder scene Day/Night   | `Assets/EAS/Scripts/Runtime/*`, `Assets/EAS/Scripts/Editor/*`                                      |
 
 ---
 
 ## 1. Konsep scene
 
 **Outpost-13 Workshop**: bengkel kecil di pos terdepan bertema sci-fi industrial. Player mulai di luar
-pagar, berjalan di jalur paving melewati gerbang bertuliskan *OUTPOST-13*, diterangi deretan lampu
+pagar, berjalan di jalur paving melewati gerbang bertuliskan _OUTPOST-13_, diterangi deretan lampu
 jalan, lalu masuk melalui pintu ke dalam workshop. Di dalam ada meja kerja kayu, rak logam, peti kargo,
-terminal kontrol dengan layar menyala, dan *Paint Booth* berisi hover pod di bawah spot light.
+terminal kontrol dengan layar menyala, dan _Paint Booth_ berisi hover pod di bawah spot light.
 
 Jalur eksplorasi:
 
@@ -42,15 +42,15 @@ menjadi titik fokus di tengah ruangan.
 
 Dua suasana pencahayaan dari layout yang sama:
 
-| | **Day** (`EAS_Day`) | **Night** (`EAS_Night`) |
-| --- | --- | --- |
-| Main light | Matahari Directional, (46°, 22°), putih hangat, intensity 1.5, soft shadow | Bulan Directional, (38°, 160°), biru, intensity 0.22, shadow strength 0.65 |
-| Skybox | Procedural, exposure 1.25 | Procedural, exposure 0.09 |
-| Environment | Trilight terang (langit biru, tanah hangat) | Trilight gelap kebiruan |
-| Fog | Exponential², abu kebiruan, 0.006 | Exponential², biru tua, 0.018 |
-| Lampu jalan & papan nama | Mati (material emission off) | Menyala (Spot warm + emission) |
-| Lampu plafon & Paint Booth | Menyala (bisa di-toggle) | Menyala (bisa di-toggle) |
-| Volume profile | `VP_Day` | `VP_Night` |
+|                            | **Day** (`EAS_Day`)                                                        | **Night** (`EAS_Night`)                                                    |
+| -------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Main light                 | Matahari Directional, (46°, 22°), putih hangat, intensity 1.5, soft shadow | Bulan Directional, (38°, 160°), biru, intensity 0.22, shadow strength 0.65 |
+| Skybox                     | Procedural, exposure 1.25                                                  | Procedural, exposure 0.09                                                  |
+| Environment                | Trilight terang (langit biru, tanah hangat)                                | Trilight gelap kebiruan                                                    |
+| Fog                        | Exponential², abu kebiruan, 0.006                                          | Exponential², biru tua, 0.018                                              |
+| Lampu jalan & papan nama   | Mati (material emission off)                                               | Menyala (Spot warm + emission)                                             |
+| Lampu plafon & Paint Booth | Menyala (bisa di-toggle)                                                   | Menyala (bisa di-toggle)                                                   |
+| Volume profile             | `VP_Day`                                                                   | `VP_Night`                                                                 |
 
 ---
 
@@ -58,7 +58,7 @@ Dua suasana pencahayaan dari layout yang sama:
 
 1. Unity Hub → **Add → Add project from disk** → pilih folder `EAS/`. Buka dengan Unity 6.
    (Jika versi editor berbeda dari `ProjectVersion.txt`, pilih versi Unity 6 yang terpasang.)
-   Bila muncul dialog *enable the new Input System backends*, pilih **Yes** (script mendukung
+   Bila muncul dialog _enable the new Input System backends_, pilih **Yes** (script mendukung
    Input System maupun Input Manager lama).
 2. Tunggu import selesai, lalu jalankan menu **EAS → 1. Build Everything**. Builder akan:
    - membuat/memakai URP asset (HDR, soft shadow, additional light shadow, MSAA 4x) dan menambahkan
@@ -84,20 +84,20 @@ untuk anggota lain.
 
 ### Kontrol
 
-| Tombol | Fungsi |
-| --- | --- |
-| W A S D / panah | bergerak |
-| Mouse | arah pandang (first-person) |
-| Shift | lari |
-| Space | lompat |
-| **E** | interaksi dengan objek di tengah layar |
-| N | ganti suasana Day ↔ Night (posisi player dipertahankan) |
-| P | post-processing ON/OFF (sudut kamera tetap) |
-| O | Screen Space Ambient Occlusion ON/OFF |
-| C | ganti sudut kamera (5 shot + kembali ke player) |
-| 1 – 4 | eksperimen parameter A/B; 0 = kembali ke nilai awal |
-| H | sembunyikan/tampilkan petunjuk |
-| Esc | lepas kursor; klik kiri untuk mengunci lagi |
+| Tombol          | Fungsi                                                  |
+| --------------- | ------------------------------------------------------- |
+| W A S D / panah | bergerak                                                |
+| Mouse           | arah pandang (first-person)                             |
+| Shift           | lari                                                    |
+| Space           | lompat                                                  |
+| **E**           | interaksi dengan objek di tengah layar                  |
+| N               | ganti suasana Day ↔ Night (posisi player dipertahankan) |
+| P               | post-processing ON/OFF (sudut kamera tetap)             |
+| O               | Screen Space Ambient Occlusion ON/OFF                   |
+| C               | ganti sudut kamera (5 shot + kembali ke player)         |
+| 1 – 4           | eksperimen parameter A/B; 0 = kembali ke nilai awal     |
+| H               | sembunyikan/tampilkan petunjuk                          |
+| Esc             | lepas kursor; klik kiri untuk mengunci lagi             |
 
 Petunjuk kontrol, prompt interaksi (`[E] Buka pintu — Pintu Workshop`), status scene, dan panel
 eksperimen tampil di HUD.
@@ -108,26 +108,26 @@ eksperimen tampil di HUD.
 
 ### Asal aset
 
-| Aset | Asal | Kontribusi kelompok |
-| --- | --- | --- |
-| Workbench, LampPost, CeilingLamp, Terminal, Shelf, Barrel, WoodCrate, Tree, FencePanel, Signboard, HoverPod, Door, WallSwitch | **Buatan kelompok** di Blender, prosedural lewat `blender/build_eas_props.py` | Modelling, pivot, UV meter, ekspor FBX |
-| Sci-Fi Crate | **Buatan kelompok** (Pertemuan 9 modelling, Pertemuan 10 UV & PBR) | Diskalakan 0,3x, pivot dipindah, dikonversi glTF → FBX |
-| Metal Toolbox | **Eksternal**, [Poly Haven](https://polyhaven.com/a/metal_toolbox), CC0 | Material PBR disusun ulang untuk URP (paket metallic/smoothness) |
-| Texture kayu, batu, beton, pelat logam, rumput, layar, papan nama | **Buatan kelompok**, procedural (`tools/make_textures.py`) | Base color, normal, metallic-smoothness, tileable |
+| Aset                                                                                                                          | Asal                                                                          | Kontribusi kelompok                                              |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Workbench, LampPost, CeilingLamp, Terminal, Shelf, Barrel, WoodCrate, Tree, FencePanel, Signboard, HoverPod, Door, WallSwitch | **Buatan kelompok** di Blender, prosedural lewat `blender/build_eas_props.py` | Modelling, pivot, UV meter, ekspor FBX                           |
+| Sci-Fi Crate                                                                                                                  | **Buatan kelompok** (Pertemuan 9 modelling, Pertemuan 10 UV & PBR)            | Diskalakan 0,3x, pivot dipindah, dikonversi glTF → FBX           |
+| Metal Toolbox                                                                                                                 | **Eksternal**, [Poly Haven](https://polyhaven.com/a/metal_toolbox), CC0       | Material PBR disusun ulang untuk URP (paket metallic/smoothness) |
+| Texture kayu, batu, beton, pelat logam, rumput, layar, papan nama                                                             | **Buatan kelompok**, procedural (`tools/make_textures.py`)                    | Base color, normal, metallic-smoothness, tileable                |
 
 ![Prop Blender buatan kelompok](docs/img/props_lineup.png)
 
-*Render preview Blender (warna preview; material final dipasang di Unity).*
+_Render preview Blender (warna preview; material final dipasang di Unity)._
 
 ### Pemeriksaan hasil import
 
-| Aspek | Penanganan | Cara cek di Unity |
-| --- | --- | --- |
-| Scale | Model dibuat dalam meter; FBX diekspor dengan *Apply Scalings: FBX All* + *Apply Transform*, sehingga Scale = 1. Sci-Fi Crate asli 4 m diperkecil 0,3x (1,24 × 0,9 × 0,97 m). | Bandingkan dengan player (CharacterController tinggi 1,8 m); meja 0,92 m, pintu 2,3 m. |
-| Orientasi | Forward −Z, Up Y. Arah depan tiap prop ditandai empty `*_Front`; builder memutar prop berdasarkan empty ini sehingga tidak bergantung konversi sumbu. | Rotation instance di Inspector hanya berisi yaw. |
-| Pivot | Tengah-bawah (menempel lantai). Pintu: di engsel. Lampu plafon: di titik gantung. Saklar: tengah pelat. | Lihat gizmo pivot (mode *Pivot*, bukan *Center*). |
-| Normal | Flat untuk hard-surface, smooth untuk silinder/bola; normal diekspor per face (*Smoothing: Face*). | Shading tanpa bercak hitam / sisi terbalik. |
-| UV | Box projection 1 UV = 1 m, jadi ukuran pola texture sama di semua objek. Layar & papan nama memakai UV 0..1. UV2 lightmap dibuat Unity (*Generate Lightmap UVs*, diatur `EASImportRules`). | Texture kayu/batu tidak melar; tidak ada artefak lightmap. |
+| Aspek     | Penanganan                                                                                                                                                                                 | Cara cek di Unity                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Scale     | Model dibuat dalam meter; FBX diekspor dengan _Apply Scalings: FBX All_ + _Apply Transform_, sehingga Scale = 1. Sci-Fi Crate asli 4 m diperkecil 0,3x (1,24 × 0,9 × 0,97 m).              | Bandingkan dengan player (CharacterController tinggi 1,8 m); meja 0,92 m, pintu 2,3 m. |
+| Orientasi | Forward −Z, Up Y. Arah depan tiap prop ditandai empty `*_Front`; builder memutar prop berdasarkan empty ini sehingga tidak bergantung konversi sumbu.                                      | Rotation instance di Inspector hanya berisi yaw.                                       |
+| Pivot     | Tengah-bawah (menempel lantai). Pintu: di engsel. Lampu plafon: di titik gantung. Saklar: tengah pelat.                                                                                    | Lihat gizmo pivot (mode _Pivot_, bukan _Center_).                                      |
+| Normal    | Flat untuk hard-surface, smooth untuk silinder/bola; normal diekspor per face (_Smoothing: Face_).                                                                                         | Shading tanpa bercak hitam / sisi terbalik.                                            |
+| UV        | Box projection 1 UV = 1 m, jadi ukuran pola texture sama di semua objek. Layar & papan nama memakai UV 0..1. UV2 lightmap dibuat Unity (_Generate Lightmap UVs_, diatur `EASImportRules`). | Texture kayu/batu tidak melar; tidak ada artefak lightmap.                             |
 
 Aturan import (normal map, sRGB off untuk map data, lightmap UV, material tidak diimport) diterapkan
 otomatis oleh `Assets/EAS/Scripts/Editor/EASImportRules.cs`.
@@ -163,22 +163,22 @@ dan dinding tak terlihat di batas dunia. Player memakai CharacterController sehi
 
 Semua material memakai shader **Universal Render Pipeline/Lit** (workflow Metallic).
 
-| Material | Karakter | Base Color | Metallic | Smoothness | Normal | Tiling |
-| --- | --- | --- | --- | --- | --- | --- |
-| `M_Wood` | kayu papan | `T_Wood_BaseColor` | 0 (map R) | map A 0,25–0,45 | `T_Wood_Normal` 1.0 | 1 tile / m |
-| `M_Stone` | batu blok 0,5 × 0,25 m | `T_Stone_BaseColor` | 0 | map A 0,08–0,2 (kasar) | `T_Stone_Normal` 1.2 | 1 / m |
-| `M_Concrete` | paving beton 0,5 m | `T_Concrete_BaseColor` | 0 | map A ~0,2 | `T_Concrete_Normal` 1.0 | 1 / m |
-| `M_MetalPlate` | pelat logam bermotif | `T_MetalPlate_BaseColor` | 1 (map) | map A 0,4–0,7 | `T_MetalPlate_Normal` 0.8 | 1 / m |
-| `M_Grass` | rumput & tanah | `T_Grass_BaseColor` | 0 | map A 0,05–0,15 | `T_Grass_Normal` 0.8 | 0,5 (2 m / tile) |
-| `M_Metal_Steel` | baja tiang & rangka | (0.78, 0.79, 0.80) | 1 | 0.72 | – | – |
-| `M_Pod_Paint` | cat body hover pod | (0.92, 0.92, 0.92) | 0.5 | 0.8 | – | – |
-| `M_SciFiCrate` | aset PBR P10 | `T_SciFiCrate_BaseColor` | map | map (1 − roughness) | `T_SciFiCrate_Normal` | UV atlas |
-| `M_MetalToolbox` | aset Poly Haven | `T_Toolbox_BaseColor` | map | map (1 − roughness) | `T_Toolbox_Normal` (OpenGL) + AO | UV asli |
+| Material         | Karakter               | Base Color               | Metallic  | Smoothness             | Normal                           | Tiling           |
+| ---------------- | ---------------------- | ------------------------ | --------- | ---------------------- | -------------------------------- | ---------------- |
+| `M_Wood`         | kayu papan             | `T_Wood_BaseColor`       | 0 (map R) | map A 0,25–0,45        | `T_Wood_Normal` 1.0              | 1 tile / m       |
+| `M_Stone`        | batu blok 0,5 × 0,25 m | `T_Stone_BaseColor`      | 0         | map A 0,08–0,2 (kasar) | `T_Stone_Normal` 1.2             | 1 / m            |
+| `M_Concrete`     | paving beton 0,5 m     | `T_Concrete_BaseColor`   | 0         | map A ~0,2             | `T_Concrete_Normal` 1.0          | 1 / m            |
+| `M_MetalPlate`   | pelat logam bermotif   | `T_MetalPlate_BaseColor` | 1 (map)   | map A 0,4–0,7          | `T_MetalPlate_Normal` 0.8        | 1 / m            |
+| `M_Grass`        | rumput & tanah         | `T_Grass_BaseColor`      | 0         | map A 0,05–0,15        | `T_Grass_Normal` 0.8             | 0,5 (2 m / tile) |
+| `M_Metal_Steel`  | baja tiang & rangka    | (0.78, 0.79, 0.80)       | 1         | 0.72                   | –                                | –                |
+| `M_Pod_Paint`    | cat body hover pod     | (0.92, 0.92, 0.92)       | 0.5       | 0.8                    | –                                | –                |
+| `M_SciFiCrate`   | aset PBR P10           | `T_SciFiCrate_BaseColor` | map       | map (1 − roughness)    | `T_SciFiCrate_Normal`            | UV atlas         |
+| `M_MetalToolbox` | aset Poly Haven        | `T_Toolbox_BaseColor`    | map       | map (1 − roughness)    | `T_Toolbox_Normal` (OpenGL) + AO | UV asli          |
 
 Catatan PBR:
 
 - URP Lit membaca **Metallic dari channel R** dan **Smoothness dari channel A** pada satu texture,
-  sedangkan aset (P10, Poly Haven) menyimpan *roughness*. `make_textures.py` membalik roughness
+  sedangkan aset (P10, Poly Haven) menyimpan _roughness_. `make_textures.py` membalik roughness
   (`smoothness = 1 − roughness`) lalu memaketkan keduanya ke `*_MetallicSmoothness.png`.
   Saat map dipasang, slider Smoothness menjadi **pengali** alpha map (diatur 1).
 - Map data (normal, metallic-smoothness, AO) diimport **linear** (sRGB off); base color dan emission sRGB.
@@ -188,13 +188,13 @@ Catatan PBR:
 
 ### Material emission
 
-| Material | Dipakai pada | Emission | Sumber cahaya pendamping |
-| --- | --- | --- | --- |
-| `M_Emission_LampWarm` | bohlam lampu jalan & lampu plafon | (1, 0.78, 0.5) × 5 HDR | Spot Light (lampu jalan), Point Light (plafon) |
-| `M_Emission_Screen` | layar terminal | `T_Screen_Emission` × 2.2 | Point Light cyan **Baked** di depan layar |
-| `M_Emission_Sign` | papan nama OUTPOST-13 | `T_Sign_Emission` × 3, *Baked Emissive* | Point Light oranye (Night) |
-| `M_Emission_Cyan` | strip pintu, ring hover pod | (0.2, 0.85, 1) × 3 | Spot Paint Booth |
-| `M_Emission_LED` | LED saklar | hijau/merah (diubah script) | – |
+| Material              | Dipakai pada                      | Emission                                | Sumber cahaya pendamping                       |
+| --------------------- | --------------------------------- | --------------------------------------- | ---------------------------------------------- |
+| `M_Emission_LampWarm` | bohlam lampu jalan & lampu plafon | (1, 0.78, 0.5) × 5 HDR                  | Spot Light (lampu jalan), Point Light (plafon) |
+| `M_Emission_Screen`   | layar terminal                    | `T_Screen_Emission` × 2.2               | Point Light cyan **Baked** di depan layar      |
+| `M_Emission_Sign`     | papan nama OUTPOST-13             | `T_Sign_Emission` × 3, _Baked Emissive_ | Point Light oranye (Night)                     |
+| `M_Emission_Cyan`     | strip pintu, ring hover pod       | (0.2, 0.85, 1) × 3                      | Spot Paint Booth                               |
+| `M_Emission_LED`      | LED saklar                        | hijau/merah (diubah script)             | –                                              |
 
 Emission hanya membuat permukaan tampak bercahaya; objek sekitar baru ikut terang karena ada Light
 pendamping (atau Baked Emissive pada papan nama setelah bake).
@@ -203,14 +203,14 @@ pendamping (atau Baked Emissive pada papan nama setelah bake).
 
 ## 5. Lighting
 
-| Light | Tipe | Mode | Catatan |
-| --- | --- | --- | --- |
-| Sun / Moon | Directional | **Mixed** | Soft shadow, cascade 4, shadow distance 70 m |
-| Lamp Post × 5 | Spot 100°, range 11, intensity 10, warm | **Mixed** | Hanya Night; shadow soft |
-| Ceiling Lamp × 4 | Point, range 8, intensity 8 | **Realtime** | Di-toggle saklar, soft shadow |
-| Paint Booth Spot | Spot 55°, range 7, intensity 8 (Day) / 10 (Night) | **Realtime** | Warna ikut ColorChanger |
-| Screen Fill Light | Point cyan, range 3, intensity 1.5 | **Baked** | Hanya muncul setelah bake |
-| Sign Light | Point oranye, range 5 | **Mixed** | Hanya Night |
+| Light             | Tipe                                              | Mode         | Catatan                                      |
+| ----------------- | ------------------------------------------------- | ------------ | -------------------------------------------- |
+| Sun / Moon        | Directional                                       | **Mixed**    | Soft shadow, cascade 4, shadow distance 70 m |
+| Lamp Post × 5     | Spot 100°, range 11, intensity 10, warm           | **Mixed**    | Hanya Night; shadow soft                     |
+| Ceiling Lamp × 4  | Point, range 8, intensity 8                       | **Realtime** | Di-toggle saklar, soft shadow                |
+| Paint Booth Spot  | Spot 55°, range 7, intensity 8 (Day) / 10 (Night) | **Realtime** | Warna ikut ColorChanger                      |
+| Screen Fill Light | Point cyan, range 3, intensity 1.5                | **Baked**    | Hanya muncul setelah bake                    |
+| Sign Light        | Point oranye, range 5                             | **Mixed**    | Hanya Night                                  |
 
 Pengaturan bake (`Settings/LS_Day.lighting`, `LS_Night.lighting`): Baked GI on, Realtime GI off,
 Mixed Lighting **Shadowmask**, Progressive GPU, 10 texel/unit, max lightmap 1024, 2 bounce, baked AO.
@@ -219,7 +219,7 @@ diterangi **Light Probe Group** (153 probe). Interior memakai **Reflection Probe
 
 ### Percobaan baked / mixed lighting — panduan pengamatan
 
-Lakukan di scene yang sama dengan sudut kamera tetap (mis. shot *3. Interior* dan *2. Facade*), sebelum
+Lakukan di scene yang sama dengan sudut kamera tetap (mis. shot _3. Interior_ dan _2. Facade_), sebelum
 dan sesudah **EAS → 3. Bake Lighting**:
 
 1. **Baked**: sebelum bake, meja terminal tidak mendapat cahaya cyan sama sekali (light Baked tidak
@@ -244,20 +244,19 @@ bake dijalankan.
 Global Volume per suasana; post-processing aktif pada kamera player dan Shot Camera
 (`Rendering → Post Processing`, anti-aliasing SMAA High).
 
-| Override | `VP_Day` | `VP_Night` | Tujuan |
-| --- | --- | --- | --- |
-| Tonemapping | ACES | ACES | Mengompres HDR (emission, matahari) tanpa clipping |
-| Color Adjustments | Post Exposure 0.15, Contrast 10, Saturation 10 | Post Exposure 0.5, Contrast 14, Saturation −8, filter biru tipis | Day segar; Night tetap terbaca tetapi dingin |
-| Bloom | Intensity 0.35, Threshold 1.1, Scatter 0.65 | Intensity 0.9, Threshold 0.95, Scatter 0.72, tint hangat | Glow lampu tanpa menutupi detail |
-| Vignette | 0.18 | 0.30 | Mengarahkan mata ke tengah |
-| White Balance | +4 | −8 | Suhu warna suasana |
-| Depth of Field (`VP_DepthOfField`) | Bokeh, focal 55 mm, f/2.8 | sama | Hanya aktif pada shot 4 dan 5 |
+| Override                           | `VP_Day`                                       | `VP_Night`                                                       | Tujuan                                             |
+| ---------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------- |
+| Tonemapping                        | ACES                                           | ACES                                                             | Mengompres HDR (emission, matahari) tanpa clipping |
+| Color Adjustments                  | Post Exposure 0.15, Contrast 10, Saturation 10 | Post Exposure 0.5, Contrast 14, Saturation −8, filter biru tipis | Day segar; Night tetap terbaca tetapi dingin       |
+| Bloom                              | Intensity 0.35, Threshold 1.1, Scatter 0.65    | Intensity 0.9, Threshold 0.95, Scatter 0.72, tint hangat         | Glow lampu tanpa menutupi detail                   |
+| Vignette                           | 0.18                                           | 0.30                                                             | Mengarahkan mata ke tengah                         |
+| White Balance                      | +4                                             | −8                                                               | Suhu warna suasana                                 |
+| Depth of Field (`VP_DepthOfField`) | Bokeh, focal 55 mm, f/2.8                      | sama                                                             | Hanya aktif pada shot 4 dan 5                      |
 
 **Ambient Occlusion**: renderer feature SSAO (Intensity 1.8, Radius 0.3, Direct Lighting Strength 0.35).
 Toggle dengan **O** untuk membandingkan kontak kaki rak, barel, dan sudut dinding.
 
-**Sudut kamera** (tombol **C**): 1. Wide gerbang & jalur · 2. Facade workshop · 3. Interior ·
-4. Close-up hover pod (DoF, fokus otomatis ke pod) · 5. Detail meja kerja (DoF, fokus ke toolbox).
+**Sudut kamera** (tombol **C**): 1. Wide gerbang & jalur · 2. Facade workshop · 3. Interior · 4. Close-up hover pod (DoF, fokus otomatis ke pod) · 5. Detail meja kerja (DoF, fokus ke toolbox).
 
 **ON/OFF**: tekan **P** pada shot yang sama. OFF mematikan flag post-processing kamera, sehingga yang
 terlihat adalah render HDR tanpa tonemapping (highlight lampu clipping, warna lebih datar).
@@ -266,13 +265,13 @@ terlihat adalah render HDR tanpa tonemapping (highlight lampu clipping, warna le
 
 ## 7. Interaksi pengguna
 
-| # | Interaksi | Objek | Feedback visual |
-| --- | --- | --- | --- |
-| 1 | Menyalakan/mematikan lampu | Saklar di samping pintu (dalam) | 4 Point Light fade, emission lampu padam, tuas berputar, LED hijau/merah, toast |
-| 2 | Membuka/menutup pintu | Pintu workshop | Pintu berayun menjauhi player, collider ikut, strip berganti cyan/hijau |
-| 3 | Menampilkan informasi objek | Terminal, Sci-Fi Crate, Metal Toolbox | Panel info di HUD, layar terminal makin terang |
-| 4 | Mengubah warna material | Hover Pod (Paint Booth) | Warna body berganti halus (6 warna), spot light ikut ber-tint |
-| 5 | Mengganti suasana pencahayaan | Panel di dinding belakang / tombol N | Memuat scene Day/Night di posisi yang sama |
+| #   | Interaksi                     | Objek                                 | Feedback visual                                                                 |
+| --- | ----------------------------- | ------------------------------------- | ------------------------------------------------------------------------------- |
+| 1   | Menyalakan/mematikan lampu    | Saklar di samping pintu (dalam)       | 4 Point Light fade, emission lampu padam, tuas berputar, LED hijau/merah, toast |
+| 2   | Membuka/menutup pintu         | Pintu workshop                        | Pintu berayun menjauhi player, collider ikut, strip berganti cyan/hijau         |
+| 3   | Menampilkan informasi objek   | Terminal, Sci-Fi Crate, Metal Toolbox | Panel info di HUD, layar terminal makin terang                                  |
+| 4   | Mengubah warna material       | Hover Pod (Paint Booth)               | Warna body berganti halus (6 warna), spot light ikut ber-tint                   |
+| 5   | Mengganti suasana pencahayaan | Panel di dinding belakang / tombol N  | Memuat scene Day/Night di posisi yang sama                                      |
 
 Prompt `[E] <aksi> — <nama objek>` muncul ketika crosshair mengarah ke objek dalam jarak interaksi
 (`PlayerInteractor.interactDistance`, default 2,6 m).
@@ -293,14 +292,14 @@ tanda yang sama), suasana sama. Komponen `ExperimentBench` (di `Systems/GameSyst
 A/B dengan tombol 1–4, dan nilai aktifnya tampil di HUD, sehingga perbandingan bisa direkam tanpa
 membuka Inspector. Untuk video, tunjukkan juga perubahan yang sama langsung di Inspector.
 
-| # | Kategori | Parameter | Nilai A | Nilai B | Yang diamati | Nilai akhir & alasan |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Script interaksi | `FirstPersonController.moveSpeed` | 3 | 6 | Waktu tempuh spawn → gerbang (~5 m): sekitar 1,7 s vs 0,8 s; pada 6 head bob terasa cepat dan sulit membidik objek interaksi | **4**: cukup cepat untuk menjelajah area ±40 m, masih nyaman mengarahkan crosshair; sprint (×1,6 = 6,4 m/s) tetap tersedia |
-| 2 | Material | `M_Pod_Paint` Smoothness | 0.2 | 0.8 | Pada 0.2 highlight spot melebar dan buram, body terlihat seperti cat doff; pada 0.8 highlight kecil dan tajam, pantulan lingkungan terlihat | **0.8**: memberi kesan cat mobil/hover pod mengilap dan memperjelas perubahan warna |
-| 3 | Lighting | Paint Booth Spot `intensity` | 4 | 16 | Pada 4 pod kurang menonjol dari lantai; pada 16 bagian atas pod & lantai jadi putih/terbakar dan bloom berlebih | **8** (Day) / **10** (Night): pod jadi titik fokus tanpa clipping |
-| 4 | Post-processing | Bloom Intensity | 0.2 | 1.5 | Pada 0.2 lampu & papan nama tidak terasa bercahaya; pada 1.5 halo menutupi tulisan OUTPOST-13 dan detail gelap | **0.35** (Day) / **0.9** (Night): glow terlihat, tulisan tetap terbaca |
+| #   | Kategori         | Parameter                         | Nilai A | Nilai B | Yang diamati                                                                                                                                | Nilai akhir & alasan                                                                                                       |
+| --- | ---------------- | --------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Script interaksi | `FirstPersonController.moveSpeed` | 3       | 6       | Waktu tempuh spawn → gerbang (~5 m): sekitar 1,7 s vs 0,8 s; pada 6 head bob terasa cepat dan sulit membidik objek interaksi                | **4**: cukup cepat untuk menjelajah area ±40 m, masih nyaman mengarahkan crosshair; sprint (×1,6 = 6,4 m/s) tetap tersedia |
+| 2   | Material         | `M_Pod_Paint` Smoothness          | 0.2     | 0.8     | Pada 0.2 highlight spot melebar dan buram, body terlihat seperti cat doff; pada 0.8 highlight kecil dan tajam, pantulan lingkungan terlihat | **0.8**: memberi kesan cat mobil/hover pod mengilap dan memperjelas perubahan warna                                        |
+| 3   | Lighting         | Paint Booth Spot `intensity`      | 4       | 16      | Pada 4 pod kurang menonjol dari lantai; pada 16 bagian atas pod & lantai jadi putih/terbakar dan bloom berlebih                             | **8** (Day) / **10** (Night): pod jadi titik fokus tanpa clipping                                                          |
+| 4   | Post-processing  | Bloom Intensity                   | 0.2     | 1.5     | Pada 0.2 lampu & papan nama tidak terasa bercahaya; pada 1.5 halo menutupi tulisan OUTPOST-13 dan detail gelap                              | **0.35** (Day) / **0.9** (Night): glow terlihat, tulisan tetap terbaca                                                     |
 
-Kolom *Yang diamati* adalah efek yang diharapkan dari parameternya. Cocokkan dengan rekaman kelompok
+Kolom _Yang diamati_ adalah efek yang diharapkan dari parameternya. Cocokkan dengan rekaman kelompok
 dan perbarui bila hasilnya berbeda. Eksperimen tambahan yang bisa dicoba: Spot Angle lampu jalan
 (60° vs 120°), Range lampu plafon (4 vs 10), Contrast (0 vs 30), Post Exposure (−0.5 vs 1), Metallic
 `M_Metal_Steel` (0 vs 1), `interactDistance` (1.5 vs 4).
@@ -311,18 +310,3 @@ dan perbarui bila hasilnya berbeda. Eksperimen tambahan yang bisa dicoba: Spot A
 > tetap tersimpan, jadi periksa kembali aset setelah bereksperimen.
 
 ---
-
-## 9. Rencana berikutnya
-
-- Rekam hasil bake dan isi catatan pengamatan baked/mixed lighting (bagian 5).
-- Pergantian Day/Night secara halus di satu scene (blend skybox, volume weight, dan light probe), bukan load scene.
-- Interaksi tambahan: membuka laci meja, mengangkat toolbox, kotak dialog terminal.
-- Audio ambient dan suara langkah, interaksi pintu dan saklar.
-- Optimasi: occlusion culling, LOD untuk pohon, pengecekan batch di Frame Debugger.
-- Mengganti HUD IMGUI menjadi uGUI/TextMeshPro.
-
-Kendala pekan ini: material emission tidak menerangi objek lain sehingga perlu light pendamping;
-light Mixed tidak bisa dimatikan penuh tanpa bake ulang; UV primitive Unity melar ketika diskalakan,
-sehingga dinding dibangun dari mesh dengan UV world-space.
-
-Naskah video demo ada di [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
