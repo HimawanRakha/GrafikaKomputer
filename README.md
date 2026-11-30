@@ -331,3 +331,15 @@ disajikan Next.js. Untuk membangun ulang semuanya (butuh Blender 4.2 LTS di PATH
 ```bash
 npm run build:blender:p9
 ```
+
+## Final Project EAS — Outpost-13 Workshop (Unity URP)
+
+Final Project berada di folder [`EAS/`](EAS/), sebuah project **Unity 6 + URP** yang terpisah dari
+portal Next.js (folder ini diabaikan ESLint dan TypeScript). Progress pekan 13 (scene, material,
+lighting Day/Night, post-processing, interaksi, eksperimen Inspector) beserta cara menjalankannya
+didokumentasikan di [`EAS/README.md`](EAS/README.md). Aset sumbernya bisa dibangun ulang dengan:
+
+```bash
+npm run build:eas:textures
+npm run build:eas:props
+```

@@ -1,0 +1,24 @@
+# Unity — folder hasil generate, jangan di-commit
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+.vs/
+.vscode/
+*.blend1
+crashlytics-buildid.txt
+sysinfo.txt
+
+# .gitignore root repo mengabaikan *.txt; file versi Unity tetap perlu ikut
+!ProjectSettings/ProjectVersion.txt

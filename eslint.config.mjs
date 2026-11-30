@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Final Project EAS (Unity project, bukan bagian portal Next.js)
+    "EAS/**",
   ]),
 ]);
 
