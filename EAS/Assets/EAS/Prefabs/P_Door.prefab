@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4458420412764790787
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4841869321453292452, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 27f61f2728895f24dadc41f2e9137a13, type: 2}
+    - target: {fileID: -291909820716661281, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0e85bfd22b32893fda23f73d3c559cf1, type: 2}
+    - target: {fileID: 919132149155446097, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: m_Name
+      value: P_Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 2991843664726961188, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 15d2cf3b822ad742cb06754fbbdd9a65, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2438252122273054530}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8581020604521897633}
+  m_SourcePrefab: {fileID: 100100000, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+--- !u!23 &1466577298114186279 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2991843664726961188, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+  m_PrefabInstance: {fileID: 4458420412764790787}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3539288826385997138 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+  m_PrefabInstance: {fileID: 4458420412764790787}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2438252122273054530
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3539288826385997138}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.2, y: 2.3, z: 0.12}
+  m_Center: {x: -0.6, y: 1.15, z: 0}
+--- !u!114 &8581020604521897633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3539288826385997138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af17f2133690adef1815979c784f90ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: Pintu Workshop
+  hinge: {fileID: 4203482169497044968}
+  openAngle: 100
+  swingSpeed: 4
+  isOpen: 0
+  statusStrip: {fileID: 1466577298114186279}
+  openColor: {r: 0.3, g: 3, b: 0.6, a: 1}
+  closedColor: {r: 0.2, g: 1.6, b: 3, a: 1}
+--- !u!4 &4203482169497044968 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0fa209743663da4f3a91ff5680eb2455, type: 3}
+  m_PrefabInstance: {fileID: 4458420412764790787}
+  m_PrefabAsset: {fileID: 0}

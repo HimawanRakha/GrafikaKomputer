@@ -15,5 +15,6 @@ namespace EAS
 
         public static bool PostFxOn = true;
         public static bool ShowHelp = true;
+        public static bool Optimized = true; // K toggles the before/after comparison
     }
 }

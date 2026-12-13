@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4396935876886174036
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: m_Name
+      value: P_SciFiCrate
+      objectReference: {fileID: 0}
+    - target: {fileID: 8197673814398613636, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6e114ef0d07b378b09a365790b8f6eb8, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4253775765460143155}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7700377968564357030}
+  m_SourcePrefab: {fileID: 100100000, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+--- !u!1 &3586101376552641541 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+  m_PrefabInstance: {fileID: 4396935876886174036}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4253775765460143155
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3586101376552641541}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.2360001, y: 0.96592677, z: 0.90000004}
+  m_Center: {x: 0, y: 0.48296338, z: 0}
+--- !u!114 &7700377968564357030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3586101376552641541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6323fec937311a8349c2aaf6840ad230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  displayName: Sci-Fi Crate
+  title: "Sci-Fi Crate \u2014 model buatan Kelompok 1"
+  body: 'Dimodelkan di Blender pada Pertemuan 9 (hard-surface) lalu diberi UV dan
+    material PBR pada Pertemuan 10.
+
+
+    Ukuran asli 4 m diperkecil 0,3x saat ekspor
+    FBX agar proporsional dengan player setinggi 1,8 m; pivot dipindah ke tengah-bawah.
+
+
+    Material
+    URP Lit: Base Map, Normal Map, MetallicSmoothness (metallic di R, 1 - roughness
+    di A), dan Emission untuk garis cyan.'
+  highlightRenderer: {fileID: 5532374195951411664}
+  highlightBoost: 2.2
+--- !u!23 &5532374195951411664 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8197673814398613636, guid: 401ddc3c3d3f2747faac02e444004d99, type: 3}
+  m_PrefabInstance: {fileID: 4396935876886174036}
+  m_PrefabAsset: {fileID: 0}

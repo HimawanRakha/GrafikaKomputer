@@ -35,6 +35,15 @@ namespace EAS
 
         void Start() => Apply();
 
+        public int Count => shots.Length;
+
+        /// <summary>Jumps to a shot by index; -1 is the player camera.</summary>
+        public void Show(int index)
+        {
+            current = Mathf.Clamp(index, -1, shots.Length - 1);
+            Apply();
+        }
+
         void Update()
         {
             if (InputBridge.Down(GameKey.NextCamera))

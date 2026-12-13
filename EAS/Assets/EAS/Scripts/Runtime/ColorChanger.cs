@@ -20,6 +20,8 @@ namespace EAS
         [SerializeField, Range(0.01f, 2f)] float blendTime = 0.5f;
         [SerializeField] Light accentLight;
         [SerializeField, Range(0f, 1f)] float accentTint = 0.35f;
+        [Tooltip("Spark burst played in the new color on every change.")]
+        [SerializeField] ParticleSystem burst;
 
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         MaterialPropertyBlock block;
@@ -45,6 +47,12 @@ namespace EAS
             index = (index + 1) % palette.Length;
             to = palette[index];
             t = 0f;
+            if (burst != null)
+            {
+                var main = burst.main;
+                main.startColor = to;
+                burst.Play();
+            }
             string name = index < colorNames.Length ? colorNames[index] : $"#{index}";
             HUD.Toast($"{displayName}: warna {name}");
         }

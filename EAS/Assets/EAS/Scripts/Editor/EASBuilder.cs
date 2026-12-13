@@ -29,6 +29,7 @@ namespace EAS.EditorTools
         const string SettingsDir = Root + "/Settings";
         const string TexDir = Root + "/Textures";
         const string ModelDir = Root + "/Models";
+        const string ShaderDir = Root + "/Shaders";
         public const string DayScene = SceneDir + "/EAS_Day.unity";
         public const string NightScene = SceneDir + "/EAS_Night.unity";
 
@@ -129,6 +130,7 @@ namespace EAS.EditorTools
         // ------------------------------------------------------------------------------- URP
         static ScriptableRendererFeature EnsureUrp()
         {
+            PlayerSettings.colorSpace = ColorSpace.Linear; // PBR and HDR lighting assume linear space
             var asset = GraphicsSettings.defaultRenderPipeline as UniversalRenderPipelineAsset;
             if (asset == null)
             {
@@ -230,6 +232,7 @@ namespace EAS.EditorTools
         {
             public readonly Dictionary<string, Material> ByKey = new Dictionary<string, Material>();
             public Material Grass, Stone, Concrete, MetalPlate, LampGlowOff, SkyDay, SkyNight;
+            public Material Hologram, Dust, Firefly, Spark;
             public Material this[string key] => ByKey[key];
         }
 
@@ -256,7 +259,18 @@ namespace EAS.EditorTools
             // emission (warna HDR: intensitas > 1 supaya kena Bloom)
             m.ByKey["glow"] = Lit("M_Emission_LampWarm", new Color(1f, 0.92f, 0.8f), 0f, 0.5f, emission: new Color(1f, 0.78f, 0.5f) * 5f);
             m.LampGlowOff = Lit("M_Emission_LampOff", new Color(0.75f, 0.72f, 0.66f), 0f, 0.6f);
-            m.ByKey["glow_cyan"] = Lit("M_Emission_Cyan", new Color(0.2f, 0.8f, 1f), 0f, 0.6f, emission: new Color(0.2f, 0.85f, 1f) * 3f);
+            m.ByKey["glow_cyan"] = Graph("M_Emission_Cyan", "SG_EmissionPulse");
+            m.ByKey["glow_cyan"].SetColor("_EmissionColor", new Color(0.2f, 0.85f, 1f) * 3f);
+            m.ByKey["glow_cyan"].SetFloat("_PulseSpeed", 2.5f);
+            m.ByKey["glow_cyan"].SetFloat("_PulseMin", 0.25f);
+            m.Hologram = Graph("M_Hologram", "SG_Hologram");
+            m.Hologram.SetColor("_Color", new Color(0.2f, 0.85f, 1f) * 0.8f);
+            m.Hologram.SetFloat("_ScanDensity", 120f);
+            m.Hologram.SetFloat("_ScanSpeed", 3f);
+            m.Hologram.SetFloat("_Dissolve", 0f);
+            m.Dust = Particle("M_Particle_Dust", new Color(1f, 0.95f, 0.85f, 0.35f));
+            m.Firefly = Particle("M_Particle_Firefly", new Color(3f, 4f, 1f, 1f));
+            m.Spark = Particle("M_Particle_Spark", new Color(4f, 4f, 4f, 1f));
             m.ByKey["led"] = Lit("M_Emission_LED", new Color(0.1f, 0.6f, 0.15f), 0f, 0.6f, emission: new Color(0.2f, 3f, 0.4f));
             m.ByKey["screen"] = Lit("M_Emission_Screen", Color.black, 0f, 0.9f, emission: Color.white * 2.2f, emissionTex: "T_Screen_Emission");
             m.ByKey["sign"] = Lit("M_Emission_Sign", Color.black, 0f, 0.6f, emission: Color.white * 3f, emissionTex: "T_Sign_Emission", bakedEmissive: true);
@@ -313,7 +327,8 @@ namespace EAS.EditorTools
                 m.SetColor("_EmissionColor", emission.Value);
                 m.SetTexture("_EmissionMap", emissionTex != null ? Tex(emissionTex) : null);
                 Keyword(m, "_EMISSION", true);
-                m.globalIlluminationFlags = bakedEmissive ? MaterialGlobalIlluminationFlags.BakedEmissive : MaterialGlobalIlluminationFlags.None;
+                // URP keeps _EMISSION only for Realtime/Baked emissive; realtime GI is off, so Realtime adds no light
+                m.globalIlluminationFlags = bakedEmissive ? MaterialGlobalIlluminationFlags.BakedEmissive : MaterialGlobalIlluminationFlags.RealtimeEmissive;
             }
             else
             {
@@ -322,6 +337,41 @@ namespace EAS.EditorTools
                 Keyword(m, "_EMISSION", false);
                 m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.EmissiveIsBlack;
             }
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        // Material that uses one of the two Shader Graph files.
+        static Material Graph(string name, string graph)
+        {
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>($"{ShaderDir}/{graph}.shadergraph");
+            if (shader == null) throw new System.Exception($"[EAS] {ShaderDir}/{graph}.shadergraph belum ter-import");
+            string path = $"{MatDir}/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(shader); AssetDatabase.CreateAsset(m, path); }
+            else m.shader = shader;
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        // Additive URP particle material using Unity's built-in soft dot texture.
+        static Material Particle(string name, Color color)
+        {
+            string path = $"{MatDir}/{name}.mat";
+            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(shader); AssetDatabase.CreateAsset(m, path); }
+            else m.shader = shader;
+            m.SetTexture("_BaseMap", AssetDatabase.GetBuiltinExtraResource<Texture2D>("Default-Particle.psd"));
+            m.SetColor("_BaseColor", color);
+            m.SetFloat("_Surface", 1f); // transparent
+            m.SetFloat("_Blend", 2f);   // additive
+            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)BlendMode.One);
+            m.SetFloat("_ZWrite", 0f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)RenderQueue.Transparent;
             EditorUtility.SetDirty(m);
             return m;
         }
@@ -642,7 +692,7 @@ namespace EAS.EditorTools
             var trees = Sub(props, "Trees");
             var rng = new System.Random(13);
             foreach (var t in new[] { new Vector2(-6.5f, -10f), new Vector2(7f, -12.5f), new Vector2(-9.5f, -3f), new Vector2(11f, 1.5f), new Vector2(-12f, 9f),
-                         new Vector2(12.5f, 12f), new Vector2(-5f, -19.5f), new Vector2(6.5f, -19f), new Vector2(14.5f, -5f), new Vector2(0.5f, 21f),
+                         new Vector2(12.5f, 12f), new Vector2(-5f, -19.5f), new Vector2(11f, -20.5f), new Vector2(14.5f, -5f), new Vector2(0.5f, 21f),
                          new Vector2(-8.5f, 20.5f), new Vector2(9.5f, 20f), new Vector2(-15f, -12f), new Vector2(17f, 6f), new Vector2(-17f, 2f) })
             {
                 var tree = Place(pf.Tree, trees, new Vector3(t.x, 0, t.y), Quaternion.Euler(0, rng.Next(0, 360), 0) * Vector3.forward);
@@ -780,6 +830,10 @@ namespace EAS.EditorTools
             var dofVolume = dofGo.AddComponent<Volume>();
             dofVolume.isGlobal = true; dofVolume.priority = 10; dofVolume.weight = 0f; dofVolume.sharedProfile = profiles.Dof;
 
+            // ---------------- VFX and hologram
+            BuildVfx(night, mats, pod.GetComponent<ColorChanger>());
+            BuildHologram(mats, terminal);
+
             // ---------------- player & kamera
             var player = (GameObject)PrefabUtility.InstantiatePrefab(pf.Player);
             player.name = "Player";
@@ -800,6 +854,7 @@ namespace EAS.EditorTools
                 ("3. Interior — Workshop", new Vector3(-6.8f, 2.6f, 5f), new Vector3(2f, 0.8f, 13f), false, null),
                 ("4. Close-up DoF — Hover Pod", new Vector3(1.9f, 1.35f, 7.4f), new Vector3(0, 0.95f, 10f), true, pod.transform),
                 ("5. Detail DoF — Workbench", new Vector3(-4.3f, 1.5f, 13.7f), new Vector3(-5.2f, 1.0f, 15.25f), true, null),
+                ("6. Terminal — Hologram", new Vector3(1.1f, 1.8f, 13.3f), new Vector3(2.6f, 1.9f, 15.3f), false, null), // keep last: Benchmark relies on it
             };
             var shotPoints = new List<Transform>();
             foreach (var s in shotDefs)
@@ -826,6 +881,8 @@ namespace EAS.EditorTools
             var console = ambSwitchGo.AddComponent<AmbienceConsole>();
             SetString(console, "displayName", "Panel Suasana Day / Night");
             SetRef(console, "switcher", switcher);
+
+            sys.AddComponent<OptimizationToggle>();
 
             var pfx = sys.AddComponent<PostFxToggle>();
             SetRef(pfx, "ambientOcclusionFeature", ao);
@@ -885,6 +942,145 @@ namespace EAS.EditorTools
             Lightmapping.lightingSettings = ls;
 
             EditorSceneManager.SaveScene(scene, night ? NightScene : DayScene);
+            StaticOcclusionCulling.Compute(); // bake occlusion data for the static geometry
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        // ------------------------------------------------------------------------------- VFX
+        // Ambient particles (dust, night fireflies) and the spark burst used by the paint booth.
+        static void BuildVfx(bool night, MatSet mats, ColorChanger booth)
+        {
+            var root = Group("VFX");
+
+            var dust = NewParticles("PS_Dust (ambient)", root, new Vector3(0, 2f, 10f), mats.Dust);
+            var main = dust.main;
+            main.startLifetime = 8f; main.startSpeed = 0.02f; main.prewarm = true;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.03f);
+            main.maxParticles = 300;
+            var emission = dust.emission; emission.rateOverTime = 30f;
+            var shape = dust.shape; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(15f, 3.5f, 11f);
+            var noise = dust.noise; noise.enabled = true; noise.strength = 0.06f; noise.frequency = 0.3f;
+            FadeInOut(dust);
+
+            if (night)
+            {
+                var flies = NewParticles("PS_Fireflies (ambient, night)", root, new Vector3(0, 1.2f, -8f), mats.Firefly);
+                main = flies.main;
+                main.startLifetime = 6f; main.startSpeed = 0.1f; main.prewarm = true;
+                main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.09f);
+                main.maxParticles = 80;
+                emission = flies.emission; emission.rateOverTime = 8f;
+                shape = flies.shape; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(10f, 1.6f, 18f);
+                noise = flies.noise; noise.enabled = true; noise.strength = 0.5f; noise.frequency = 0.4f;
+                FadeInOut(flies);
+            }
+
+            var sparks = NewParticles("PS_Sparks (burst)", root, new Vector3(0, 1.1f, 10f), mats.Spark);
+            main = sparks.main;
+            main.loop = false; main.playOnAwake = false; main.duration = 1f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.5f, 1.1f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(1.5f, 3.5f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.03f, 0.07f);
+            main.gravityModifier = 0.6f;
+            emission = sparks.emission; emission.rateOverTime = 0f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 120) });
+            shape = sparks.shape; shape.shapeType = ParticleSystemShapeType.Sphere; shape.radius = 0.9f;
+            var renderer = sparks.GetComponent<ParticleSystemRenderer>();
+            renderer.renderMode = ParticleSystemRenderMode.Stretch; renderer.velocityScale = 0.06f; renderer.lengthScale = 1.5f;
+            SetRef(booth, "burst", sparks);
+        }
+
+        static ParticleSystem NewParticles(string name, Transform parent, Vector3 pos, Material mat)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            var ps = go.AddComponent<ParticleSystem>();
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = mat;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            var main = ps.main;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            return ps;
+        }
+
+        // Alpha 0 -> 1 -> 0 over lifetime so particles do not pop.
+        static void FadeInOut(ParticleSystem ps)
+        {
+            var gradient = new Gradient();
+            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.2f), new GradientAlphaKey(1f, 0.8f), new GradientAlphaKey(0f, 1f) });
+            var color = ps.colorOverLifetime;
+            color.enabled = true;
+            color.color = gradient;
+        }
+
+        // Holographic globe above the terminal, revealed while its info panel is open.
+        static void BuildHologram(MatSet mats, GameObject terminal)
+        {
+            var globe = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            globe.name = "Hologram (Shader Graph)";
+            Object.DestroyImmediate(globe.GetComponent<Collider>());
+            globe.transform.SetParent(terminal.transform.parent, false);
+            globe.transform.position = new Vector3(terminal.transform.position.x, 2.35f, terminal.transform.position.z - 0.1f);
+            globe.transform.localScale = Vector3.one * 0.55f;
+            var renderer = globe.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = mats.Hologram;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            globe.AddComponent<Rotator>();
+            var reveal = terminal.AddComponent<HologramReveal>();
+            SetRef(reveal, "source", terminal.GetComponent<InfoPoint>());
+            SetRef(reveal, "hologram", renderer);
+        }
+
+        // ------------------------------------------------------------------------------- build & checks
+        [MenuItem("EAS/5. Validasi scene & shader", false, 60)]
+        public static void Validate()
+        {
+            var problems = new List<string>();
+            foreach (var graph in new[] { "SG_EmissionPulse", "SG_Hologram" })
+            {
+                var shader = AssetDatabase.LoadAssetAtPath<Shader>($"{ShaderDir}/{graph}.shadergraph");
+                if (shader == null || ShaderUtil.ShaderHasError(shader)) problems.Add($"shader {graph} gagal compile");
+            }
+            foreach (var name in new[] { "M_Emission_LampWarm", "M_Emission_Screen", "M_Emission_Sign", "M_Emission_LED", "M_SciFiCrate" })
+                if (!AssetDatabase.LoadAssetAtPath<Material>($"{MatDir}/{name}.mat").IsKeywordEnabled("_EMISSION"))
+                    problems.Add($"{name}: emission mati");
+            foreach (var path in new[] { DayScene, NightScene })
+            {
+                EditorSceneManager.OpenScene(path);
+                if (Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None).Length < 2) problems.Add($"{path}: particle system < 2");
+                if (Object.FindFirstObjectByType<HologramReveal>() == null) problems.Add($"{path}: hologram hilang");
+                if (Object.FindFirstObjectByType<OptimizationToggle>() == null) problems.Add($"{path}: OptimizationToggle hilang");
+                foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                    if (r.sharedMaterial == null || r.sharedMaterial.shader.name.Contains("Error")) problems.Add($"{path}: material rusak di {r.name}");
+                if (!EditorBuildSettings.scenes.Any(sc => sc.enabled && sc.path == path)) problems.Add($"{path} tidak ada di Build Settings");
+            }
+            if (problems.Count > 0) throw new System.Exception("[EAS] Validasi GAGAL:\n" + string.Join("\n", problems));
+            Debug.Log("[EAS] Validasi OK");
+        }
+
+        [MenuItem("EAS/6. Build Player (Linux + Windows)", false, 61)]
+        public static void BuildPlayers()
+        {
+            // Linux is a development build so the benchmark can read render counters.
+            Build(BuildTarget.StandaloneLinux64, "Builds/Linux/Outpost13.x86_64", BuildOptions.Development);
+            Build(BuildTarget.StandaloneWindows64, "Builds/Windows/Outpost13.exe", BuildOptions.None);
+        }
+
+        // Linux only, for quick benchmark rebuilds.
+        public static void BuildLinux() => Build(BuildTarget.StandaloneLinux64, "Builds/Linux/Outpost13.x86_64", BuildOptions.Development);
+
+        static void Build(BuildTarget target, string path, BuildOptions options)
+        {
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { DayScene, NightScene }, locationPathName = path, target = target, options = options,
+            });
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+                throw new System.Exception($"[EAS] Build {target} gagal: {report.summary.result}");
+            Debug.Log($"[EAS] Build {target} selesai: {path}");
         }
 
         // ------------------------------------------------------------------------------- environment
@@ -1054,7 +1250,18 @@ namespace EAS.EditorTools
             go.transform.SetPositionAndRotation(pos, Quaternion.AngleAxis(yaw, Vector3.up));
             bool dynamicObject = go.GetComponent<Door>() != null || go.GetComponent<Rotator>() != null || prefab.name == "P_WallSwitch";
             if (!dynamicObject) MarkStatic(go);
+            if (CulledProps.Contains(prefab.name)) AddCullLod(go, 0.04f);
             return go;
+        }
+
+        static readonly string[] CulledProps = { "P_Tree", "P_FencePanel", "P_WoodCrate", "P_Barrel", "P_SciFiCrate", "P_MetalToolbox" };
+
+        // Single-level LODGroup: hide the object once it covers less than this fraction of the screen height.
+        static void AddCullLod(GameObject go, float screenHeight)
+        {
+            var group = go.AddComponent<LODGroup>();
+            group.SetLODs(new[] { new LOD(screenHeight, go.GetComponentsInChildren<Renderer>()) });
+            group.RecalculateBounds();
         }
 
         /// <summary>Seperti Place, lalu digeser supaya pusat bounds (bukan pivot) berada di posisi target.</summary>

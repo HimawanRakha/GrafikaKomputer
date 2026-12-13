@@ -33,7 +33,7 @@ namespace EAS
             { "W A S D", "bergerak" }, { "Mouse", "arah pandang" }, { "Shift", "lari" }, { "Space", "lompat" },
             { "E", "interaksi" }, { "N", "ganti Day / Night" }, { "P", "post-processing ON/OFF" },
             { "O", "ambient occlusion ON/OFF" }, { "C", "ganti sudut kamera" }, { "1-4 / 0", "eksperimen A/B / reset" },
-            { "H", "sembunyikan petunjuk" }, { "Esc", "lepas kursor (klik = kunci)" },
+            { "H", "sembunyikan petunjuk" }, { "K", "optimasi before / after" }, { "Esc", "lepas kursor (klik = kunci)" },
         };
 
         void Awake()
@@ -154,7 +154,8 @@ namespace EAS
             string pp = postFx != null ? (postFx.PostFxOn ? "<color=#7CFC9A>ON</color>" : "<color=#FF7A6A>OFF</color>") : "-";
             string ao = postFx != null && postFx.HasAO ? (postFx.AOOn ? "ON" : "OFF") : "n/a";
             string cam = cameraShots != null ? cameraShots.CurrentName + (cameraShots.CurrentUsesDof ? " + DoF" : "") : "Player";
-            string body = $"<b>{amb}</b>   Post-FX {pp}   AO {ao}\nKamera: {cam}\n{fps:0} FPS";
+            string opt = SessionState.Optimized ? "After" : "Before";
+            string body = $"<b>{amb}</b>   Post-FX {pp}   AO {ao}\nKamera: {cam}\n{fps:0} FPS   Optimasi: {opt}";
             float pw = 330f;
             GUILayout.BeginArea(new Rect(w - pw - 12, 12, pw, 90), panel);
             GUILayout.Label(body, small);

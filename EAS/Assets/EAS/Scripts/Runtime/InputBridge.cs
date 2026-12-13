@@ -19,6 +19,7 @@ namespace EAS
         Exp1, Exp2, Exp3, Exp4, // 1..4 eksperimen parameter A/B
         ExpReset,        // 0
         UnlockCursor,    // Esc
+        ToggleOptimization, // K (before/after optimization)
     }
 
     /// <summary>
@@ -76,7 +77,7 @@ namespace EAS
         // ---------------------------------------------------------------------------------
         const int KeyW = 0, KeyA = 1, KeyS = 2, KeyD = 3, KeyUp = 4, KeyDown = 5, KeyLeft = 6, KeyRight = 7;
         const int KeyE = 8, KeySpace = 9, KeyShift = 10, KeyH = 11, KeyN = 12, KeyP = 13, KeyO = 14, KeyC = 15;
-        const int Key1 = 16, Key2 = 17, Key3 = 18, Key4 = 19, Key0 = 20, KeyEsc = 21;
+        const int Key1 = 16, Key2 = 17, Key3 = 18, Key4 = 19, Key0 = 20, KeyEsc = 21, KeyK = 22;
 
         static int Map(GameKey key)
         {
@@ -95,6 +96,7 @@ namespace EAS
                 case GameKey.Exp3: return Key3;
                 case GameKey.Exp4: return Key4;
                 case GameKey.ExpReset: return Key0;
+                case GameKey.ToggleOptimization: return KeyK;
                 default: return KeyEsc;
             }
         }
@@ -104,7 +106,7 @@ namespace EAS
         {
             Key.W, Key.A, Key.S, Key.D, Key.UpArrow, Key.DownArrow, Key.LeftArrow, Key.RightArrow,
             Key.E, Key.Space, Key.LeftShift, Key.H, Key.N, Key.P, Key.O, Key.C,
-            Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit0, Key.Escape,
+            Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit0, Key.Escape, Key.K,
         };
 
         static bool Held(int id) => Keyboard.current != null && Keyboard.current[Keys[id]].isPressed;
@@ -114,7 +116,7 @@ namespace EAS
         {
             KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D, KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.LeftArrow, KeyCode.RightArrow,
             KeyCode.E, KeyCode.Space, KeyCode.LeftShift, KeyCode.H, KeyCode.N, KeyCode.P, KeyCode.O, KeyCode.C,
-            KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4, KeyCode.Alpha0, KeyCode.Escape,
+            KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4, KeyCode.Alpha0, KeyCode.Escape, KeyCode.K,
         };
 
         static bool Held(int id) => Input.GetKey(Keys[id]);
